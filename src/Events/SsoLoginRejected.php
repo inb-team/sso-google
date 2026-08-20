@@ -9,7 +9,7 @@ class SsoLoginRejected
     use Dispatchable;
 
     public function __construct(
-        public readonly string $email,
-        public readonly string $reason,
+        string $email,
+        string $reason
     ) {}
 }

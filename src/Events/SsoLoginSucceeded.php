@@ -11,7 +11,7 @@ class SsoLoginSucceeded
     use Dispatchable;
 
     public function __construct(
-        public readonly Authenticatable $user,
-        public readonly SocialiteUser $googleUser,
+        Authenticatable $user,
+        SocialiteUser $googleUser
     ) {}
 }
