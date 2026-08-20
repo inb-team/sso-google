@@ -10,6 +10,7 @@ use Inb\SsoGoogle\Contracts\ResolvesSsoUser;
 use Inb\SsoGoogle\Events\SsoLoginRejected;
 use Inb\SsoGoogle\Events\SsoLoginSucceeded;
 use Laravel\Socialite\Facades\Socialite;
+use Throwable;
 
 class GoogleLoginController extends Controller
 {
@@ -24,7 +25,7 @@ class GoogleLoginController extends Controller
     {
         try {
             $googleUser = Socialite::driver('google')->user();
-        } catch (\Throwable) {
+        } catch (Throwable $e) {
             SsoLoginRejected::dispatch('', 'google_error');
 
             return $this->rejected();
